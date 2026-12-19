@@ -1,0 +1,2345 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>聖誕心理測驗｜這個聖誕夜，誰是你命中注定的專屬禮物？</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-pine: #1f4c3c;
+      --bg-pine-dark: #16382c;
+      --card-cream: #fffaf3;
+      --card-border: #e7d8c5;
+      --red: #d13f4f;
+      --red-dark: #a62b38;
+      --red-soft: #fdebed;
+      --green: #2c7457;
+      --green-dark: #1f543f;
+      --green-soft: #e7f4ee;
+      --gold: #dfa83f;
+      --gold-soft: #fef5df;
+      --text-main: #4a3731;
+      --text-muted: #7a625a;
+      --radius-card: 28px;
+      --shadow-card: 0 22px 50px rgba(12, 33, 25, 0.42);
+      --font-title: "Quicksand", "Noto Serif TC", "PingFang TC", "Microsoft JhengHei", serif;
+      --font-body: "Quicksand", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      font-weight: 500;
+      background-color: var(--bg-pine);
+      background-image:
+        radial-gradient(rgba(255, 248, 232, 0.08) 2px, transparent 2px),
+        radial-gradient(circle at 15% 15%, rgba(209, 63, 79, 0.28), transparent 42%),
+        radial-gradient(circle at 85% 12%, rgba(223, 168, 63, 0.18), transparent 38%),
+        linear-gradient(180deg, #245946 0%, var(--bg-pine-dark) 100%);
+      background-size: 28px 28px, 100% 100%, 100% 100%, 100% 100%;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 28px 16px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* 可愛飄雪層 */
+    .snow-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -12px;
+      background: #fffdf9;
+      border-radius: 50%;
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10px) translateX(0); }
+      50% { transform: translateY(50vh) translateX(14px); }
+      100% { transform: translateY(108vh) translateX(-10px); }
+    }
+
+    /* 主卡片 */
+    .app {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 650px;
+      background: var(--card-cream);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    /* 頂部紅白綠糖果條紋 */
+    .candy-stripe {
+      height: 12px;
+      width: 100%;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--red) 0px,
+        var(--red) 14px,
+        #fffaf3 14px,
+        #fffaf3 24px,
+        var(--green) 24px,
+        var(--green) 38px,
+        #fffaf3 38px,
+        #fffaf3 48px
+      );
+    }
+
+    /* 閃亮聖誕小燈串 */
+    .fairy-lights {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 0 18px;
+      height: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .fairy-lights::before {
+      content: "";
+      position: absolute;
+      top: -6px;
+      left: -10px;
+      right: -10px;
+      height: 14px;
+      border-bottom: 2px solid #4f7363;
+      border-radius: 50%;
+    }
+
+    .bulb {
+      width: 12px;
+      height: 16px;
+      border-radius: 50% 50% 55% 55%;
+      margin-top: 6px;
+      position: relative;
+      animation: twinkle 2s ease-in-out infinite;
+    }
+
+    .bulb::before {
+      content: "";
+      position: absolute;
+      top: -3px;
+      left: 3px;
+      width: 6px;
+      height: 4px;
+      background: #4f7363;
+      border-radius: 2px 2px 0 0;
+    }
+
+    .bulb:nth-child(3n + 1) {
+      background: #ea4f5f;
+      box-shadow: 0 3px 10px rgba(234, 79, 95, 0.55);
+      animation-delay: 0s;
+    }
+
+    .bulb:nth-child(3n + 2) {
+      background: #f5c34b;
+      box-shadow: 0 3px 10px rgba(245, 195, 75, 0.6);
+      animation-delay: 0.65s;
+    }
+
+    .bulb:nth-child(3n) {
+      background: #3aa176;
+      box-shadow: 0 3px 10px rgba(58, 161, 118, 0.55);
+      animation-delay: 1.3s;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(0.92); }
+    }
+
+    .app-inner {
+      padding: 16px 30px 36px;
+    }
+
+    .screen {
+      display: none;
+      animation: popIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* 首頁 */
+    .intro-center {
+      text-align: center;
+      padding: 12px 6px 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--green);
+      background: var(--green-soft);
+      border: 2px dashed #9cccb7;
+      border-radius: 999px;
+      padding: 6px 16px;
+      margin-bottom: 18px;
+    }
+
+    .cute-hero-icon {
+      font-size: 3.1rem;
+      line-height: 1;
+      margin-bottom: 14px;
+      display: inline-block;
+      animation: wiggle 2.6s ease-in-out infinite;
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
+    }
+
+    .intro-title,
+    .reveal-title,
+    .result-name,
+    .modal-title {
+      font-family: var(--font-title);
+      font-weight: 700;
+      line-height: 1.42;
+    }
+
+    .intro-title {
+      font-size: clamp(1.55rem, 4.2vw, 2.02rem);
+      color: var(--red-dark);
+      margin-bottom: 16px;
+    }
+
+    .intro-desc {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      line-height: 1.9;
+      margin-bottom: 28px;
+      background: #fff;
+      border: 2px solid #efe4d6;
+      border-radius: 20px;
+      padding: 16px 20px;
+    }
+
+    /* 按鈕樣式 */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--red);
+      color: #fffdf9;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 28px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 5px 0 var(--red-dark), 0 10px 20px rgba(209, 63, 79, 0.28);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: #de495a;
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 var(--red-dark), 0 12px 24px rgba(209, 63, 79, 0.32);
+    }
+
+    .btn-primary:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--red-dark);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.7;
+      cursor: wait;
+      transform: none;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      border: 2px solid #9cccb7;
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #b8dacb;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #dbf0e6;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 #b8dacb;
+    }
+
+    .btn-secondary:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #b8dacb;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #fff;
+      color: var(--text-muted);
+      border: 2px solid #e7d8c5;
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #e7d8c5;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, color 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      color: var(--red-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 #e7d8c5;
+    }
+
+    .btn-ghost:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #e7d8c5;
+    }
+
+    /* 進度條 */
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 10px;
+      letter-spacing: 0.04em;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: #eee4d6;
+      border-radius: 999px;
+      padding: 2px;
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 10%;
+      border-radius: 999px;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--red) 0px,
+        var(--red) 8px,
+        #f28590 8px,
+        #f28590 14px,
+        var(--green) 14px,
+        var(--green) 22px,
+        #8bcbb0 22px,
+        #8bcbb0 28px
+      );
+      background-size: 40px 40px;
+      animation: candySlide 1.4s linear infinite;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes candySlide {
+      from { background-position: 0 0; }
+      to { background-position: 40px 0; }
+    }
+
+    .question-text {
+      font-family: var(--font-body);
+      font-size: clamp(1.06rem, 2.9vw, 1.24rem);
+      font-weight: 700;
+      line-height: 1.62;
+      color: var(--text-main);
+      background: var(--gold-soft);
+      border: 2px dashed #e6c67e;
+      border-radius: 20px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      border: 2px solid #e4ece7;
+      border-radius: 18px;
+      padding: 14px 16px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 500;
+      line-height: 1.62;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      box-shadow: 0 3px 0 #e6ede9;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    @media (hover: hover) {
+      .option-btn:hover {
+        background: var(--red-soft);
+        border-color: #ef9aa4;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 0 #f2c0c6;
+      }
+      .option-btn:nth-child(even):hover {
+        background: var(--green-soft);
+        border-color: #8cc4ac;
+        box-shadow: 0 5px 0 #b8dacb;
+      }
+    }
+
+    .option-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #dce4df;
+    }
+
+    .option-label {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    .option-btn:nth-child(odd) .option-label {
+      background: var(--red-soft);
+      color: var(--red-dark);
+      border: 1.5px solid #f0aab2;
+    }
+
+    .option-btn:nth-child(even) .option-label {
+      background: var(--green-soft);
+      color: var(--green-dark);
+      border: 1.5px solid #9cccb7;
+    }
+
+    .quiz-footer {
+      margin-top: 22px;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .btn-back {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-back:hover {
+      background: #f1e6d8;
+      color: var(--green-dark);
+    }
+
+    /* 禮物盒揭曉頁 */
+    .reveal-screen {
+      text-align: center;
+      padding: 16px 8px 18px;
+    }
+
+    .reveal-title {
+      font-size: clamp(1.4rem, 3.8vw, 1.82rem);
+      color: var(--red-dark);
+      margin-bottom: 10px;
+    }
+
+    .reveal-sub {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    .gift-stage {
+      position: relative;
+      height: 250px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .gift-glow {
+      position: absolute;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 195, 75, 0.35), rgba(209, 63, 79, 0.08) 55%, transparent 72%);
+      transition: transform 0.5s ease, opacity 0.5s ease;
+    }
+
+    .gift-btn {
+      position: relative;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      width: 196px;
+      height: 196px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+      animation: giftWobble 1.9s ease-in-out infinite;
+    }
+
+    .gift-btn:hover {
+      animation-duration: 0.9s;
+    }
+
+    @keyframes giftWobble {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      20% { transform: translateY(-6px) rotate(-3.5deg); }
+      40% { transform: translateY(-2px) rotate(3.5deg); }
+      60% { transform: translateY(-5px) rotate(-2deg); }
+      80% { transform: translateY(0) rotate(1.5deg); }
+    }
+
+    .gift-lid-group {
+      position: relative;
+      width: 192px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 3;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+      transform-origin: left bottom;
+    }
+
+    .gift-bow {
+      position: relative;
+      width: 96px;
+      height: 44px;
+      margin-bottom: -6px;
+    }
+
+    .bow-loop {
+      position: absolute;
+      bottom: 0;
+      width: 48px;
+      height: 36px;
+      border: 9px solid var(--green);
+      background: var(--green-soft);
+      border-radius: 50% 50% 50% 10%;
+    }
+
+    .bow-loop.left {
+      left: 2px;
+      transform: rotate(22deg);
+    }
+
+    .bow-loop.right {
+      right: 2px;
+      border-radius: 50% 50% 10% 50%;
+      transform: rotate(-22deg);
+    }
+
+    .bow-knot {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 3px solid #fffaf3;
+      z-index: 2;
+    }
+
+    .gift-lid {
+      position: relative;
+      width: 192px;
+      height: 40px;
+      background: linear-gradient(180deg, #e54e5f, var(--red));
+      border: 3px solid var(--red-dark);
+      border-radius: 12px;
+      box-shadow: 0 5px 10px rgba(0, 0, 0, 0.14);
+      overflow: hidden;
+    }
+
+    .gift-lid::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 30px;
+      background: var(--green);
+      border-left: 3px solid var(--green-dark);
+      border-right: 3px solid var(--green-dark);
+    }
+
+    .gift-body {
+      position: relative;
+      width: 168px;
+      height: 118px;
+      margin-top: -3px;
+      background: linear-gradient(180deg, var(--red), var(--red-dark));
+      border: 3px solid var(--red-dark);
+      border-radius: 6px 6px 18px 18px;
+      box-shadow: 0 14px 26px rgba(102, 24, 34, 0.28);
+      overflow: hidden;
+      z-index: 2;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+
+    .gift-body::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 30px;
+      background: var(--green);
+      border-left: 3px solid var(--green-dark);
+      border-right: 3px solid var(--green-dark);
+    }
+
+    .gift-body::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 44%;
+      height: 22px;
+      background: rgba(255, 250, 243, 0.2);
+    }
+
+    .gift-shadow {
+      position: absolute;
+      bottom: 18px;
+      width: 160px;
+      height: 20px;
+      background: rgba(63, 45, 40, 0.14);
+      border-radius: 50%;
+      z-index: 1;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .gift-btn.opening { animation: none; }
+
+    .gift-btn.opening .gift-lid-group {
+      transform: translate(-18px, -115px) rotate(-26deg);
+      opacity: 0;
+    }
+
+    .gift-btn.opening .gift-body {
+      transform: scale(0.9, 1.06) translateY(8px);
+      opacity: 0;
+    }
+
+    .gift-stage.opening .gift-glow {
+      transform: scale(1.7);
+      opacity: 0;
+    }
+
+    .gift-stage.opening .gift-shadow {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+
+    .confetti-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: visible;
+      z-index: 5;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      opacity: 0;
+      animation: confettiBurst 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes confettiBurst {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.5) rotate(0deg);
+      }
+      75% { opacity: 1; }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.05) rotate(var(--rot));
+      }
+    }
+
+    /* 結果卡片 */
+    .result-card {
+      text-align: center;
+    }
+
+    .result-subtitle {
+      display: inline-block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--green);
+      background: var(--green-soft);
+      border-radius: 999px;
+      padding: 4px 14px;
+      margin-bottom: 8px;
+    }
+
+    .result-name {
+      font-size: clamp(1.9rem, 4.6vw, 2.35rem);
+      color: var(--red-dark);
+      margin-bottom: 8px;
+      letter-spacing: 0.04em;
+    }
+
+    .result-title-tag {
+      display: inline-block;
+      color: var(--red-dark);
+      background: var(--red-soft);
+      border: 2px solid #f0b2b9;
+      border-radius: 999px;
+      padding: 5px 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    /* 拍立得相框（3:5） */
+    .polaroid-frame {
+      position: relative;
+      width: 100%;
+      max-width: 316px;
+      margin: 0 auto 22px;
+      background: #ffffff;
+      padding: 12px 12px 26px;
+      border-radius: 18px;
+      border: 2px solid #eee4d6;
+      box-shadow: 0 12px 28px rgba(63, 45, 40, 0.14);
+      transform: rotate(-1.2deg);
+    }
+
+    .polaroid-tape {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%) rotate(2deg);
+      width: 96px;
+      height: 24px;
+      border-radius: 4px;
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(209, 63, 79, 0.85) 0px,
+        rgba(209, 63, 79, 0.85) 8px,
+        rgba(255, 250, 243, 0.92) 8px,
+        rgba(255, 250, 243, 0.92) 14px
+      );
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+      z-index: 2;
+    }
+
+    .result-image-wrap {
+      width: 100%;
+      aspect-ratio: 3 / 5;
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(160deg, var(--green-soft), var(--red-soft));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .result-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .polaroid-caption {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--green);
+    }
+
+    .img-placeholder {
+      padding: 20px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+
+    .img-placeholder code {
+      display: inline-block;
+      margin-top: 6px;
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--red-dark);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+    }
+
+    /* 關鍵詞標籤列 */
+    .result-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tag-pill {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 13px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .tag-pill:nth-child(1) {
+      background: var(--red-soft);
+      color: var(--red-dark);
+      border: 1.5px solid #f0b2b9;
+    }
+
+    .tag-pill:nth-child(2) {
+      background: var(--green-soft);
+      color: var(--green-dark);
+      border: 1.5px solid #9cccb7;
+    }
+
+    .tag-pill:nth-child(3) {
+      background: var(--gold-soft);
+      color: #936412;
+      border: 1.5px solid #e6c67e;
+    }
+
+    /* 精簡兩欄式說明卡 */
+    .result-desc-card {
+      text-align: left;
+      background: #ffffff;
+      border: 2px solid #e7efe9;
+      border-radius: 20px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+
+    .desc-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .desc-row + .desc-row {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1.5px dashed #dfebe4;
+    }
+
+    .desc-label {
+      flex-shrink: 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-top: 1px;
+      letter-spacing: 0.03em;
+    }
+
+    .desc-label.vibe {
+      background: var(--red-soft);
+      color: var(--red-dark);
+    }
+
+    .desc-label.gift {
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .desc-text {
+      font-size: 0.94rem;
+      line-height: 1.68;
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    /* 台詞框 */
+    .result-quote {
+      color: var(--green-dark);
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.7;
+      background: var(--green-soft);
+      border: 2px dashed #9cccb7;
+      border-radius: 18px;
+      padding: 14px 18px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 11px;
+    }
+
+    /* 底部低調彩蛋展開區 */
+    .easter-wrap {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1.5px dashed #e6d8c6;
+      text-align: center;
+    }
+
+    .easter-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: transparent;
+      border: 1.5px solid #e7d8c5;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .easter-toggle:hover,
+    .easter-wrap.open .easter-toggle {
+      background: #fff;
+      border-color: #d9c3aa;
+      color: var(--red-dark);
+    }
+
+    .easter-chevron {
+      display: inline-block;
+      font-size: 0.8rem;
+      transition: transform 0.28s ease;
+    }
+
+    .easter-wrap.open .easter-chevron {
+      transform: rotate(180deg);
+    }
+
+    .easter-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+    }
+
+    .easter-wrap.open .easter-panel {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .easter-panel-inner {
+      overflow: hidden;
+    }
+
+    .easter-box {
+      margin-top: 14px;
+      background: #ffffff;
+      border: 2px solid #efe4d6;
+      border-radius: 20px;
+      padding: 16px 16px 14px;
+    }
+
+    .easter-intro {
+      font-size: 0.88rem;
+      color: var(--text-main);
+      line-height: 1.65;
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .platform-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .platform-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-width: 112px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.87rem;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+    }
+
+    .platform-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(0.98);
+    }
+
+    .platform-btn:active {
+      transform: translateY(1px);
+    }
+
+    .platform-btn.heartbeat {
+      background: var(--red-soft);
+      color: var(--red-dark);
+      border: 1.5px solid #f0b2b9;
+      box-shadow: 0 3px 0 #f2c6cb;
+    }
+
+    .platform-btn.floze {
+      background: var(--green-soft);
+      color: var(--green-dark);
+      border: 1.5px solid #9cccb7;
+      box-shadow: 0 3px 0 #c1dfd1;
+    }
+
+    .platform-btn.fuwa {
+      background: var(--gold-soft);
+      color: #8f6011;
+      border: 1.5px solid #e6c67e;
+      box-shadow: 0 3px 0 #ecd7a3;
+    }
+
+    .platform-arrow {
+      font-size: 0.8em;
+      opacity: 0.78;
+    }
+
+    .easter-note {
+      font-size: 0.78rem;
+      color: #937d74;
+      line-height: 1.6;
+    }
+
+    /* 下載圖卡預覽視窗 */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 36, 28, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      z-index: 100;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal-card {
+      position: relative;
+      background: var(--card-cream);
+      border: 3px solid var(--card-border);
+      border-radius: 24px;
+      padding: 20px 20px 22px;
+      width: 100%;
+      max-width: 440px;
+      max-height: 92vh;
+      overflow-y: auto;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      animation: popIn 0.25s ease forwards;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid #e7d8c5;
+      background: #fff;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      color: var(--red-dark);
+      border-color: #f0b2b9;
+    }
+
+    .modal-title {
+      font-size: 1.12rem;
+      color: var(--red-dark);
+      margin-bottom: 4px;
+    }
+
+    .modal-hint {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .modal-preview-img {
+      width: 100%;
+      border-radius: 14px;
+      border: 2px solid #e7d8c5;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--green-dark);
+      color: #fffdf9;
+      border: 2px solid #9cccb7;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 120;
+      text-align: center;
+      max-width: 90vw;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 18px 12px; }
+      .app-inner { padding: 14px 18px 28px; }
+      .option-btn { padding: 13px 13px; font-size: 0.93rem; }
+      .question-text { padding: 15px 16px; }
+      .polaroid-frame { max-width: 280px; }
+      .result-actions { flex-direction: column; }
+      .result-actions button { width: 100%; }
+      .platform-btn { min-width: 96px; padding: 8px 14px; font-size: 0.84rem; }
+    }
+
+    @media (max-width: 440px) {
+      .desc-row {
+        flex-direction: column;
+        gap: 6px;
+      }
+      .desc-label {
+        margin-top: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow-container" id="snowContainer"></div>
+
+  <main class="app">
+    <div class="candy-stripe"></div>
+    <div class="fairy-lights" aria-hidden="true">
+      <span class="bulb"></span>
+      <span class="bulb"></span>
+      <span class="bulb"></span>
+      <span class="bulb"></span>
+      <span class="bulb"></span>
+      <span class="bulb"></span>
+      <span class="bulb"></span>
+      <span class="bulb"></span>
+      <span class="bulb"></span>
+    </div>
+
+    <div class="app-inner">
+      <!-- 首頁 -->
+      <section id="startScreen" class="screen active intro-center">
+        <div class="badge">🎄 澄大排球隊 × Christmas Special</div>
+        <div class="cute-hero-icon" aria-hidden="true">🎁</div>
+        <h1 class="intro-title">這個聖誕夜，<br />誰是你命中注定的專屬禮物？</h1>
+        <p class="intro-desc">
+          關掉刺眼的主燈，憑著直覺完成 10 個關於聖誕夜的小問題。<br />
+          看看今年冬天，哪一位排球隊成員的頻率與你最合拍——<br />
+          以及他為你準備了怎樣的限定驚喜 ✨
+        </p>
+        <button class="btn-primary" id="startBtn">開始拆開聖誕測驗 🎀</button>
+      </section>
+
+      <!-- 題目頁 -->
+      <section id="quizScreen" class="screen">
+        <div class="progress-header">
+          <span id="progressText">🎄 Q1 / 10</span>
+          <span id="progressPercent">10%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <h2 class="question-text" id="questionText"></h2>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="quiz-footer">
+          <button class="btn-back" id="backBtn">← 回上一題</button>
+        </div>
+      </section>
+
+      <!-- 禮物盒揭曉頁 -->
+      <section id="revealScreen" class="screen reveal-screen">
+        <div class="badge">✨ 測驗完成！</div>
+        <h2 class="reveal-title">你的聖誕專屬禮物送達囉</h2>
+        <p class="reveal-sub">點一下禮物盒，看看是誰在等你</p>
+
+        <div class="gift-stage" id="giftStage">
+          <div class="gift-glow"></div>
+          <div class="gift-shadow"></div>
+          <div class="confetti-layer" id="confettiLayer"></div>
+
+          <button class="gift-btn" id="giftBoxBtn" aria-label="點開禮物盒">
+            <div class="gift-lid-group">
+              <div class="gift-bow">
+                <span class="bow-loop left"></span>
+                <span class="bow-loop right"></span>
+                <span class="bow-knot"></span>
+              </div>
+              <div class="gift-lid"></div>
+            </div>
+            <div class="gift-body"></div>
+          </button>
+        </div>
+
+        <button class="btn-primary" id="openGiftBtn">點我拆開禮物 🎀</button>
+      </section>
+
+      <!-- 結果頁 -->
+      <section id="resultScreen" class="screen result-card">
+        <div class="result-subtitle" id="resultRole"></div>
+        <h2 class="result-name" id="resultName"></h2>
+        <div class="result-title-tag" id="resultTitleTag"></div>
+
+        <div class="polaroid-frame">
+          <div class="polaroid-tape" aria-hidden="true"></div>
+          <div class="result-image-wrap" id="resultImageWrap"></div>
+          <div class="polaroid-caption">★ MERRY CHRISTMAS ★</div>
+        </div>
+
+        <div class="result-tags" id="resultTags"></div>
+
+        <div class="result-desc-card">
+          <div class="desc-row">
+            <span class="desc-label vibe">你的頻率</span>
+            <p class="desc-text" id="resultVibe"></p>
+          </div>
+          <div class="desc-row">
+            <span class="desc-label gift">他的驚喜</span>
+            <p class="desc-text" id="resultGift"></p>
+          </div>
+        </div>
+
+        <blockquote class="result-quote" id="resultQuote"></blockquote>
+
+        <div class="result-actions">
+          <button class="btn-primary" id="downloadBtn">下載結果圖卡 🖼️</button>
+          <button class="btn-secondary" id="copyLinkBtn">複製測驗連結 🔗</button>
+          <button class="btn-ghost" id="restartBtn">再測一次 ↻</button>
+        </div>
+
+        <!-- 低調彩蛋展開區（不會出現在下載的 PNG 圖卡裡） -->
+        <div class="easter-wrap" id="easterWrap">
+          <button
+            type="button"
+            class="easter-toggle"
+            id="easterToggle"
+            aria-expanded="false"
+            aria-controls="easterPanel"
+          >
+            <span>✦ 還不想這麼快結束聖誕夜？</span>
+            <span class="easter-chevron" aria-hidden="true">▾</span>
+          </button>
+
+          <div class="easter-panel" id="easterPanel">
+            <div class="easter-panel-inner">
+              <div class="easter-box">
+                <p class="easter-intro" id="easterIntro"></p>
+                <div class="platform-links" id="platformLinks"></div>
+                <p class="easter-note">
+                  ※ 為外部 AI 互動平台，開啟後可能需要登入帳號；從社群 App 點入者建議改用外部瀏覽器開啟。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- 結果圖卡預覽彈窗 -->
+  <div class="modal-overlay" id="cardModal" role="dialog" aria-modal="true" aria-label="結果圖卡預覽">
+    <div class="modal-card">
+      <button class="modal-close" id="closeModalBtn" aria-label="關閉預覽">×</button>
+      <div class="modal-title">你的聖誕專屬圖卡 ✨</div>
+      <div class="modal-hint">手機長按圖片也可儲存相簿</div>
+      <img id="modalPreviewImg" class="modal-preview-img" alt="聖誕測驗結果圖卡" />
+      <div class="modal-actions">
+        <a id="modalDownloadLink" class="btn-primary" style="text-decoration:none;" download="christmas-gift.png">儲存 PNG 圖片</a>
+        <button class="btn-secondary" id="modalCloseSecondary">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">已複製測驗連結！🎄</div>
+
+  <script>
+    // ★ 22 個角色連結統一填在這裡（貼進引號 "" 裡，需為 https:// 開頭）
+    // 還沒填入網址的按鈕不會跳到 404，只會顯示提示訊息；若某平台暫不開放可直接刪掉該行
+    const RP_LINKS = {
+      // 宋禹諺
+      song: [
+        { platform: "Heartbeat", url: "https://heartbeat-app.net/characters/aa019b74-c65c-4c35-9951-620ac4e47147" },
+        { platform: "Floze", url: "https://s.floze.ai/r/bhRIVBOpFbARyBATnha8USnhg?locale=tw" },
+        { platform: "Fuwa", url: "https://app.fuwachat.com/characters/01a26f46-717b-77e1-81a8-e5a16ed69076" }
+      ],
+      // 周彥楷
+      zhou: [
+        { platform: "Heartbeat", url: "https://heartbeat-app.net/characters/4fd375da-8f14-41aa-a5ca-c93c783e60cd" },
+        { platform: "Fuwa", url: "https://app.fuwachat.com/characters/019fe07a-98c4-7655-84d1-2c99fab5f6d1" }
+      ],
+      // 許熙廷
+      xu: [
+        { platform: "Heartbeat", url: "https://heartbeat-app.net/characters/e611853a-3e81-4388-9e83-2694f37f7bfb" },
+        { platform: "Fuwa", url: "https://app.fuwachat.com/characters/019fc8c2-7fdb-7bb9-b428-1f9cb103f8d6" }
+      ],
+      // 梁佑安
+      liang: [
+        { platform: "Heartbeat", url: "https://heartbeat-app.net/characters/6741def4-347c-4ac3-9bcf-620ec6f1f124" },
+        { platform: "Floze", url: "https://s.floze.ai/r/fUaDiQRevEfvNeCusL6kB9ZO1?locale=tw" },
+        { platform: "Fuwa", url: "https://app.fuwachat.com/characters/01a06b25-d4d4-7124-8d5a-f1656ae02ad3" }
+      ],
+      // 劉允徹
+      liu: [
+        { platform: "Heartbeat", url: "https://heartbeat-app.net/characters/49e73b72-ec15-46f1-967e-2b315e474895" },
+        { platform: "Floze", url: "https://s.floze.ai/r/Lt7xTFJPqclGZK1epy1LRLxrU?locale=tw" },
+        { platform: "Fuwa", url: "https://app.fuwachat.com/characters/01a11a84-f985-7b30-9abb-16a336ee0a81" }
+      ],
+      // 白浚恩
+      bai: [
+        { platform: "Heartbeat", url: "https://heartbeat-app.net/characters/c4802d7d-6a83-4e3f-b9f9-d0936907e387" },
+        { platform: "Floze", url: "https://s.floze.ai/r/ny49kSn88bKxCe0eskOAR87dW?locale=tw" },
+        { platform: "Fuwa", url: "https://app.fuwachat.com/characters/01a1910d-2506-7b82-9243-1aac67341208" }
+      ],
+      // 徐宥穎
+      hsu: [
+        { platform: "Heartbeat", url: "https://heartbeat-app.net/characters/3c5c2f0d-0b09-4343-be95-3b8a63d394ef" },
+        { platform: "Floze", url: "https://s.floze.ai/r/lTrmtJ6NPvsYMkCqU4ZWcRWY0?locale=tw" },
+        { platform: "Fuwa", url: "https://app.fuwachat.com/characters/01a0d762-dfb7-72d8-ba71-b1252d5a4502" }
+      ],
+      // 李昕承
+      li: [
+        { platform: "Heartbeat", url: "https://heartbeat-app.net/characters/fd5577c8-d41e-4729-a2e8-611a4cfa4067" },
+        { platform: "Floze", url: "https://s.floze.ai/r/SEDXreXNCxarGwH1SGjcoSLZ3?locale=tw" },
+        { platform: "Fuwa", url: "https://app.fuwachat.com/characters/01a16503-2bfe-7f14-bb3d-e6d7019c597f" }
+      ]
+    };
+
+    // 8 位成員資料（圖片檔名不含 /，全部放進名為 images 的資料夾即可）
+    const CHARACTERS = {
+      song: {
+        name: "宋禹諺",
+        role: "前國手教練｜30歲",
+        title: "【微醺聖誕夜・成熟大人的餘裕】",
+        image: "images/song.png",
+        tags: ["#微醺獨處", "#成熟餘裕", "#安靜張力"],
+        vibe: "比起熱鬧派對，你更愛不用討好、留盞小夜燈的安靜獨處。",
+        gift: "冷靜穩重的宋禹諺唯獨對你卸防，他的視線與體溫就是最好的禮物。",
+        quote: "「外面的派對太吵了，留下來吧。今晚不談訓練，也不用急著回家。」"
+      },
+      zhou: {
+        name: "周彥楷",
+        role: "大四主攻手・隊長｜22歲",
+        title: "【直球聖誕禮・大型犬的赤誠】",
+        image: "images/zhou.png",
+        tags: ["#直球赤誠", "#大型犬系", "#紅緞帶驚喜"],
+        vibe: "你不愛猜忌推拉，最容易被毫無保留的笨拙真誠打動。",
+        gift: "周彥楷不會說漂亮話，但只要你喜歡，把自己綁上紅緞帶都願意。",
+        quote: "「我、我也不知道這樣會不會很奇怪……但妳說今年想看點特別的，所以……聖誕快樂！」"
+      },
+      xu: {
+        name: "許熙廷",
+        role: "大三舉球員・副隊長｜21歲",
+        title: "【破戒聖誕夜・禁慾與失控的邊界】",
+        image: "images/xu.png",
+        tags: ["#禁慾破戒", "#勢均力敵", "#危險張力"],
+        vibe: "你享受勢均力敵的拉扯，對克制裡暗藏侵略感的反差毫無抵抗力。",
+        gift: "平時無懈可擊的許熙廷，今晚甘願扯鬆領帶、為你打破所有原則。",
+        quote: "「今晚是聖誕節……既然你都主動拆開禮物了，就不准中途反悔。」"
+      },
+      liang: {
+        name: "梁佑安",
+        role: "大四自由球員・物治系｜22歲",
+        title: "【暖冬烘焙夜・被溫柔包圍的安心感】",
+        image: "images/liang.png",
+        tags: ["#暖冬安心感", "#溫柔照顧", "#隱藏小心思"],
+        vibe: "比起華麗驚喜，你更貪戀寒冬裡像熱鮮奶與薑餅般的踏實感。",
+        gift: "總是先察覺你疲憊的梁佑安，今晚溫柔裡似乎藏了點不純良的小心思。",
+        quote: "「手怎麼這麼冰？先吃點熱的餅乾吧……等吃完，今晚換我幫你好好放鬆一下。」"
+      },
+      liu: {
+        name: "劉允徹",
+        role: "大三副攻手・資工系｜21歲",
+        title: "【靜音聖誕夜・厭世貓的專屬依賴】",
+        image: "images/liu.png",
+        tags: ["#靜音放空", "#厭世貓系", "#專屬角落"],
+        vibe: "你不愛硬撐熱鬧，只想和對頻的人安靜窩著徹底放空。",
+        gift: "怕麻煩的劉允徹沒有浮誇儀式，只有一條絨毯與只留給你的角落。",
+        quote: "「外面好冷，派對好煩……別管他們了，過來陪我窩著吧。」"
+      },
+      bai: {
+        name: "白浚恩",
+        role: "大二主攻手・建築系｜20歲",
+        title: "【危險聖誕夜・微醺與試探的曖昧】",
+        image: "images/bai.png",
+        tags: ["#神秘曖昧", "#游刃有餘", "#微醺陷阱"],
+        vibe: "一眼看穿的關係留不住你，你更著迷於互相試探的心跳感。",
+        gift: "白浚恩從不逼你靠近，只是勾起嘴角等著你走進他的聖誕陷阱。",
+        quote: "「怎麼一直盯著我看？聖誕禮物不用客氣，想拆的話，自己動手就好。」"
+      },
+      hsu: {
+        name: "徐宥穎",
+        role: "大二攔中手・公廣系｜20歲",
+        title: "【反差聖誕夜・高冷孔雀的臉紅瞬間】",
+        image: "images/hsu.png",
+        tags: ["#儀式感滿分", "#孔雀反差萌", "#耳根爆紅"],
+        vibe: "嘴上說還好，其實你超吃閃亮儀式感與反差萌這一套。",
+        gift: "平常超自信的徐宥穎遇見你就破功，耳根紅透還硬要耍帥給你驚喜。",
+        quote: "「先說好，我可不是為了你才戴這個的……喂、別一直盯著我看啦！」"
+      },
+      li: {
+        name: "李昕承",
+        role: "大一攔中手・外文系｜19歲",
+        title: "【無害小麋鹿・純欲陷阱的心機】",
+        image: "images/li.png",
+        tags: ["#軟萌撒嬌", "#純欲小心機", "#無害麋鹿"],
+        vibe: "明知道對方在裝無辜耍小心機，你還是會覺得可愛而乖乖上鉤。",
+        gift: "李昕承一個眼神就能踩中心動開關，看起來最無害其實最會勾人。",
+        quote: "「大家都去過節了，只有剩下我們兩個耶……我可以靠你近一點嗎？」"
+      }
+    };
+
+    // 10 題零重複平衡題庫
+    const QUESTIONS = [
+      {
+        text: "聖誕節的街頭到處都是節日佈置，你的目光最容易被哪一種畫面吸引？",
+        options: [
+          { label: "A", text: "掛滿暖黃色小燈泡、飄著肉桂與熱紅酒香氣的露天木屋市集。", scores: { song: 2, liang: 1 } },
+          { label: "B", text: "巨大閃亮、掛滿紅色緞帶與亮眼裝飾的百貨公司聖誕樹。", scores: { hsu: 2, zhou: 1 } },
+          { label: "C", text: "寧靜無人的林蔭大道，只有冷色調的銀白燈飾靜靜亮著。", scores: { liu: 2, xu: 1 } },
+          { label: "D", text: "佈置精緻、藏著小機關與驚喜角落的街邊櫥窗。", scores: { bai: 2, li: 1 } }
+        ]
+      },
+      {
+        text: "聖誕大餐結束後，要挑一道甜點或飲品收尾，你最想吃哪一樣？",
+        options: [
+          { label: "A", text: "微苦帶點酒香的黑巧克力蛋糕，配上一杯濃郁熱紅酒。", scores: { song: 2, bai: 1 } },
+          { label: "B", text: "剛出爐還溫溫的肉桂捲或糖霜薑餅，配上一杯熱鮮奶。", scores: { liang: 2, zhou: 1 } },
+          { label: "C", text: "口感細緻微苦的濃縮咖啡提拉米蘇，配上一杯無糖熱茶。", scores: { xu: 2, liu: 1 } },
+          { label: "D", text: "淋滿草莓醬的鮮奶油鬆餅，或是酸甜氣泡感十足的限定調飲。", scores: { li: 2, hsu: 1 } }
+        ]
+      },
+      {
+        text: "如果要為自己的房間佈置一點聖誕氣氛，你會最先買哪一樣小物？",
+        options: [
+          { label: "A", text: "一副低調精緻的深色金屬掛飾，或質感滿分的絲絨緞帶。", scores: { xu: 2, song: 1 } },
+          { label: "B", text: "一組溫暖的聖誕串燈，搭配可愛的經典紅白毛絨襪子。", scores: { zhou: 2, li: 1 } },
+          { label: "C", text: "一條摸起來超級柔軟、可以整個窩進去的絨毛毯子。", scores: { liu: 2, liang: 1 } },
+          { label: "D", text: "造型吸睛又很有存在感的聖誕霓虹燈飾或閃亮掛布。", scores: { hsu: 2, bai: 1 } }
+        ]
+      },
+      {
+        text: "交換禮物派對上，下面哪一種包裝最能勾起你的好奇心？",
+        options: [
+          { label: "A", text: "低調俐落的深色霧面紙袋，看不出內容物，但手感很有份量。", scores: { xu: 2, liu: 1 } },
+          { label: "B", text: "包得工工整整、繫著對稱蝴蝶結的經典牛皮紙盒，還附了小卡。", scores: { liang: 2, zhou: 1 } },
+          { label: "C", text: "用素色緞帶隨意一綁，帶著一種懶得花俏但品味很好的隨性。", scores: { bai: 2, song: 1 } },
+          { label: "D", text: "貼滿可愛貼紙、繫著叮叮噹噹小鈴鐺的紅色大禮盒。", scores: { li: 2, hsu: 1 } }
+        ]
+      },
+      {
+        text: "聖誕夜的午夜十二點鐘聲響起，你最希望自己正在做什麼？",
+        options: [
+          { label: "A", text: "在微醺的燈光下聽著慢歌，享受安靜的獨處。", scores: { song: 2, bai: 1 } },
+          { label: "B", text: "關掉手機通知，安安靜靜窩在室內看一部經典電影直到睡著。", scores: { liu: 2, liang: 1 } },
+          { label: "C", text: "拍一張很有過節氣氛的合照，趁著午夜在冷空氣裡互道聖誕快樂。", scores: { hsu: 2, zhou: 1 } },
+          { label: "D", text: "偷偷許下一個只關於彼此的小願望，用只有你們懂的暗號慶祝。", scores: { li: 2, xu: 1 } }
+        ]
+      },
+      {
+        text: "聖誕節的夜晚，哪一種「背景音樂」最符合你此刻的心情？",
+        options: [
+          { label: "A", text: "節奏慵懶迷人、帶點微醺感的夜間 R&B 或爵士樂。", scores: { bai: 2, song: 1 } },
+          { label: "B", text: "旋律輕快熱鬧、讓人忍不住跟著哼唱的經典聖誕流行曲。", scores: { zhou: 2, hsu: 1 } },
+          { label: "C", text: "溫柔舒緩的木吉他或鋼琴純音樂，像冬天的暖氣一樣安穩。", scores: { liang: 2, liu: 1 } },
+          { label: "D", text: "帶著一點清亮鈴聲、可愛又讓人心情變好的小清新輕音樂。", scores: { li: 2, xu: 1 } }
+        ]
+      },
+      {
+        text: "如果台灣今年聖誕節奇蹟似地下雪了，你第一件事會想做什麼？",
+        options: [
+          { label: "A", text: "站在窗邊看雪，手裡捧著熱杯子，安靜享受難得的畫面。", scores: { song: 2, xu: 1 } },
+          { label: "B", text: "立刻拍下窗外的雪景發限時動態，記錄這場超罕見的聖誕雪。", scores: { hsu: 2, li: 1 } },
+          { label: "C", text: "穿上厚外套衝出門踩雪，興奮地想找人一起堆雪人。", scores: { zhou: 2, liang: 1 } },
+          { label: "D", text: "趁著雪景浪漫，約心儀的人出來散步並故意靠他近一點。", scores: { bai: 2, liu: 1 } }
+        ]
+      },
+      {
+        text: "聖誕派對結束、大家準備散場時，通常你的狀態是？",
+        options: [
+          { label: "A", text: "精神還很好，很享受散場後那種夜晚才剛開始的餘韻。", scores: { bai: 2, song: 1 } },
+          { label: "B", text: "確認大家都開心又安全，一臉滿足地跟每個人道別。", scores: { liang: 2, zhou: 1 } },
+          { label: "C", text: "明明有點累了，但還是硬撐著把環境整理好。", scores: { xu: 2, hsu: 1 } },
+          { label: "D", text: "早已默默收拾好東西，只想用最快的速度飛奔回溫暖的床上。", scores: { liu: 2, li: 1 } }
+        ]
+      },
+      {
+        text: "隔天醒來是聖誕節過後的早晨，你最希望睜開眼看到什麼？",
+        options: [
+          { label: "A", text: "房間還留著昨晚淡淡的木質香氛，窗外陽光柔和，沒有鬧鐘。", scores: { song: 2, xu: 1 } },
+          { label: "B", text: "桌上已經放好溫熱的早餐跟一杯飲品，整個家都暖呼呼的。", scores: { liang: 2, zhou: 1 } },
+          { label: "C", text: "手機跳出昨晚一起過節的訊息與照片，讓人忍不住嘴角上揚。", scores: { hsu: 2, li: 1 } },
+          { label: "D", text: "被子拉到下巴、整個人賴在床上不想起，享受徹底的放空時光。", scores: { liu: 2, bai: 1 } }
+        ]
+      },
+      {
+        text: "最後一題！如果可以跟聖誕老公公許一個關於「明年戀愛運」的願望，你會許？",
+        options: [
+          { label: "A", text: "遇見一個能看懂我所有克制與堅持，卻願意陪我破例的人。", scores: { xu: 2, song: 1 } },
+          { label: "B", text: "遇見一個毫不保留、讓我每天都能安心大笑的人。", scores: { zhou: 2, liang: 1 } },
+          { label: "C", text: "遇見一個不用刻意找話題，光是待在一起就覺得很舒服的人。", scores: { liu: 2, hsu: 1 } },
+          { label: "D", text: "遇見一個帶點神秘感，讓人忍不住每天都想更了解他一點的人。", scores: { li: 2, bai: 1 } }
+        ]
+      }
+    ];
+
+    let currentIndex = 0;
+    let answers = [];
+    let currentWinnerKey = null;
+    let currentWinner = null;
+    let preloadedImage = null;
+    let isOpeningGift = false;
+
+    const startScreen = document.getElementById("startScreen");
+    const quizScreen = document.getElementById("quizScreen");
+    const revealScreen = document.getElementById("revealScreen");
+    const resultScreen = document.getElementById("resultScreen");
+
+    const progressText = document.getElementById("progressText");
+    const progressPercent = document.getElementById("progressPercent");
+    const progressFill = document.getElementById("progressFill");
+    const questionText = document.getElementById("questionText");
+    const optionsList = document.getElementById("optionsList");
+    const backBtn = document.getElementById("backBtn");
+
+    const giftStage = document.getElementById("giftStage");
+    const giftBoxBtn = document.getElementById("giftBoxBtn");
+    const openGiftBtn = document.getElementById("openGiftBtn");
+    const confettiLayer = document.getElementById("confettiLayer");
+
+    const easterWrap = document.getElementById("easterWrap");
+    const easterToggle = document.getElementById("easterToggle");
+    const easterIntro = document.getElementById("easterIntro");
+    const platformLinks = document.getElementById("platformLinks");
+
+    const downloadBtn = document.getElementById("downloadBtn");
+    const cardModal = document.getElementById("cardModal");
+    const modalPreviewImg = document.getElementById("modalPreviewImg");
+    const modalDownloadLink = document.getElementById("modalDownloadLink");
+
+    function showScreen(screen) {
+      [startScreen, quizScreen, revealScreen, resultScreen].forEach(s => s.classList.remove("active"));
+      screen.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentIndex];
+      const total = QUESTIONS.length;
+      const pct = Math.round(((currentIndex + 1) / total) * 100);
+
+      progressText.textContent = `🎄 Q${currentIndex + 1} / ${total}`;
+      progressPercent.textContent = `${pct}%`;
+      progressFill.style.width = `${pct}%`;
+      questionText.textContent = q.text;
+
+      optionsList.innerHTML = "";
+      q.options.forEach((opt, optIdx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerHTML = `
+          <span class="option-label">${opt.label}</span>
+          <span>${opt.text}</span>
+        `;
+        btn.addEventListener("click", () => {
+          answers[currentIndex] = optIdx;
+          if (currentIndex < total - 1) {
+            currentIndex++;
+            renderQuestion();
+          } else {
+            prepareReveal();
+          }
+        });
+        optionsList.appendChild(btn);
+      });
+
+      backBtn.style.visibility = currentIndex === 0 ? "hidden" : "visible";
+    }
+
+    function calculateWinnerKey() {
+      const totals = {};
+      Object.keys(CHARACTERS).forEach(k => (totals[k] = 0));
+
+      answers.forEach((optIdx, qIdx) => {
+        const scores = QUESTIONS[qIdx].options[optIdx].scores;
+        Object.entries(scores).forEach(([charKey, pts]) => {
+          totals[charKey] += pts;
+        });
+      });
+
+      const maxScore = Math.max(...Object.values(totals));
+      const tied = Object.keys(totals).filter(k => totals[k] === maxScore);
+      return tied[Math.floor(Math.random() * tied.length)];
+    }
+
+    function prepareReveal() {
+      currentWinnerKey = calculateWinnerKey();
+      currentWinner = CHARACTERS[currentWinnerKey];
+      isOpeningGift = false;
+      giftStage.classList.remove("opening");
+      giftBoxBtn.classList.remove("opening");
+      openGiftBtn.disabled = false;
+      confettiLayer.innerHTML = "";
+
+      preloadedImage = new Image();
+      preloadedImage.src = currentWinner.image;
+
+      showScreen(revealScreen);
+    }
+
+    function spawnConfetti() {
+      const colors = ["#d13f4f", "#2c7457", "#f5c34b", "#fffaf3", "#ea6e7c", "#5eb28e"];
+      confettiLayer.innerHTML = "";
+      for (let i = 0; i < 24; i++) {
+        const piece = document.createElement("span");
+        piece.className = "confetti-piece";
+        const angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.25;
+        const dist = 85 + Math.random() * 110;
+        const tx = Math.cos(angle) * dist;
+        const ty = Math.sin(angle) * dist - 40;
+        const rot = (Math.random() - 0.5) * 520;
+        piece.style.background = colors[i % colors.length];
+        piece.style.width = `${7 + Math.random() * 7}px`;
+        piece.style.height = `${7 + Math.random() * 7}px`;
+        piece.style.borderRadius = i % 3 === 0 ? "50%" : "2px";
+        piece.style.setProperty("--tx", `${tx}px`);
+        piece.style.setProperty("--ty", `${ty}px`);
+        piece.style.setProperty("--rot", `${rot}deg`);
+        confettiLayer.appendChild(piece);
+      }
+    }
+
+    function openGift() {
+      if (isOpeningGift) return;
+      isOpeningGift = true;
+      openGiftBtn.disabled = true;
+      giftStage.classList.add("opening");
+      giftBoxBtn.classList.add("opening");
+      spawnConfetti();
+
+      setTimeout(() => {
+        showResult();
+      }, 880);
+    }
+
+    function renderEasterEgg(charKey, charData) {
+      easterWrap.classList.remove("open");
+      easterToggle.setAttribute("aria-expanded", "false");
+
+      const list = RP_LINKS[charKey] || [];
+      if (list.length === 0) {
+        easterWrap.style.display = "none";
+        return;
+      }
+
+      easterWrap.style.display = "block";
+      easterIntro.textContent = `想繼續留在這個聖誕夜的話，可以在這些地方找到${charData.name}：`;
+      platformLinks.innerHTML = "";
+
+      list.forEach(item => {
+        const a = document.createElement("a");
+        const styleKey = item.platform.toLowerCase();
+        a.className = `platform-btn ${styleKey}`;
+
+        const label = document.createElement("span");
+        label.textContent = item.platform;
+        const arrow = document.createElement("span");
+        arrow.className = "platform-arrow";
+        arrow.setAttribute("aria-hidden", "true");
+        arrow.textContent = "↗";
+        a.appendChild(label);
+        a.appendChild(arrow);
+
+        const safeUrl = (item.url || "").trim();
+        if (/^https?:\/\//i.test(safeUrl)) {
+          a.href = safeUrl;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+        } else {
+          a.href = "#";
+          a.addEventListener("click", e => {
+            e.preventDefault();
+            showToast(`${charData.name}的 ${item.platform} 連結還沒填入喔！`);
+          });
+        }
+
+        platformLinks.appendChild(a);
+      });
+    }
+
+    function showResult() {
+      document.getElementById("resultRole").textContent = currentWinner.role;
+      document.getElementById("resultName").textContent = currentWinner.name;
+      document.getElementById("resultTitleTag").textContent = currentWinner.title;
+
+      const tagsWrap = document.getElementById("resultTags");
+      tagsWrap.innerHTML = "";
+      currentWinner.tags.forEach(tag => {
+        const span = document.createElement("span");
+        span.className = "tag-pill";
+        span.textContent = tag;
+        tagsWrap.appendChild(span);
+      });
+
+      document.getElementById("resultVibe").textContent = currentWinner.vibe;
+      document.getElementById("resultGift").textContent = currentWinner.gift;
+      document.getElementById("resultQuote").textContent = currentWinner.quote;
+
+      const wrap = document.getElementById("resultImageWrap");
+      wrap.innerHTML = "";
+      const img = new Image();
+      img.src = currentWinner.image;
+      img.alt = `${currentWinner.name} 聖誕棚拍`;
+      img.onerror = () => {
+        wrap.innerHTML = `
+          <div class="img-placeholder">
+            🎄 尚未放入圖片<br />
+            請將 ${currentWinner.name} 的聖誕圖放進：<br />
+            <code>${currentWinner.image}</code>
+          </div>
+        `;
+      };
+      wrap.appendChild(img);
+
+      renderEasterEgg(currentWinnerKey, currentWinner);
+      showScreen(resultScreen);
+    }
+
+    // ---------- Canvas 匯出結果圖卡 ----------
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.arcTo(x + w, y, x + w, y + h, radius);
+      ctx.arcTo(x + w, y + h, x, y + h, radius);
+      ctx.arcTo(x, y + h, x, y, radius);
+      ctx.arcTo(x, y, x + w, y, radius);
+      ctx.closePath();
+    }
+
+    function wrapTextLines(ctx, text, maxWidth) {
+      const noStart = "，。、；：！？）」』】…—．";
+      const lines = [];
+      let line = "";
+      for (const ch of Array.from(text)) {
+        const test = line + ch;
+        if (ctx.measureText(test).width > maxWidth && line.length > 0) {
+          if (noStart.includes(ch)) {
+            lines.push(test);
+            line = "";
+          } else {
+            lines.push(line);
+            line = ch;
+          }
+        } else {
+          line = test;
+        }
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    function drawImageCoverTop(ctx, img, x, y, w, h) {
+      const imgRatio = img.naturalWidth / img.naturalHeight;
+      const boxRatio = w / h;
+      let sx, sy, sw, sh;
+      if (imgRatio > boxRatio) {
+        sh = img.naturalHeight;
+        sw = sh * boxRatio;
+        sx = (img.naturalWidth - sw) / 2;
+        sy = 0;
+      } else {
+        sw = img.naturalWidth;
+        sh = sw / boxRatio;
+        sx = 0;
+        sy = 0;
+      }
+      ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+    }
+
+    function loadWinnerImage(src) {
+      if (preloadedImage && preloadedImage.src.endsWith(src) && preloadedImage.complete) {
+        return Promise.resolve(preloadedImage.naturalWidth > 0 ? preloadedImage : null);
+      }
+      return new Promise(resolve => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+    }
+
+    async function generateResultCard() {
+      if (!currentWinner) return;
+
+      downloadBtn.disabled = true;
+      const originalLabel = downloadBtn.textContent;
+      downloadBtn.textContent = "圖卡製作中…";
+
+      try {
+        if (document.fonts && document.fonts.ready) {
+          await Promise.allSettled([
+            document.fonts.load('700 66px "Noto Serif TC"'),
+            document.fonts.load('500 25px "Noto Sans TC"'),
+            document.fonts.load('700 26px "Noto Sans TC"'),
+            document.fonts.load('700 24px "Quicksand"'),
+            document.fonts.ready
+          ]);
+        }
+
+        const photo = await loadWinnerImage(currentWinner.image);
+        const titleFont = '"Quicksand", "Noto Serif TC", "PingFang TC", "Microsoft JhengHei", serif';
+        const bodyFont = '"Quicksand", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif';
+
+        const W = 1080;
+        const cardX = 56;
+        const cardY = 56;
+        const cardW = W - cardX * 2;
+        const innerX = cardX + 64;
+        const innerW = cardW - 128;
+
+        const measureCanvas = document.createElement("canvas");
+        const mCtx = measureCanvas.getContext("2d");
+
+        const descLabelW = 128;
+        const descTextMaxW = innerW - 36 - descLabelW - 18 - 36;
+        mCtx.font = `500 25px ${bodyFont}`;
+        const vibeLines = wrapTextLines(mCtx, currentWinner.vibe, descTextMaxW);
+        const giftLines = wrapTextLines(mCtx, currentWinner.gift, descTextMaxW);
+        const descLineH = 42;
+        const vibeRowH = Math.max(40, vibeLines.length * descLineH);
+        const giftRowH = Math.max(40, giftLines.length * descLineH);
+        const descBoxH = 30 + vibeRowH + 37 + giftRowH + 30;
+
+        mCtx.font = `700 26px ${bodyFont}`;
+        const quoteLines = wrapTextLines(mCtx, currentWinner.quote, innerW - 72);
+        const quoteLineH = 44;
+        const quoteBoxH = quoteLines.length * quoteLineH + 56;
+
+        const polaroidW = 504;
+        const photoW = 468;
+        const photoH = 780; // 3:5
+        const polaroidH = 18 + photoH + 62;
+
+        const badgeY = cardY + 66;
+        const roleY = badgeY + 72;
+        const nameY = roleY + 66;
+        const titleY = nameY + 90;
+        const polaroidY = titleY + 96;
+        const tagsY = polaroidY + polaroidH + 46;
+        const descY = tagsY + 40 + 22;
+        const quoteY = descY + descBoxH + 26;
+        const footerY = quoteY + quoteBoxH + 54;
+        const cardH = footerY + 48 - cardY;
+        const H = cardY + cardH + 56;
+
+        const canvas = document.createElement("canvas");
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext("2d");
+
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+        bgGrad.addColorStop(0, "#245946");
+        bgGrad.addColorStop(1, "#16382c");
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.fillStyle = "rgba(255, 248, 232, 0.08)";
+        for (let y = 20; y < H; y += 44) {
+          for (let x = 20; x < W; x += 44) {
+            ctx.beginPath();
+            ctx.arc(x, y, 3.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        ctx.save();
+        ctx.shadowColor = "rgba(10, 28, 21, 0.45)";
+        ctx.shadowBlur = 44;
+        ctx.shadowOffsetY = 20;
+        drawRoundRect(ctx, cardX, cardY, cardW, cardH, 42);
+        ctx.fillStyle = "#fffaf3";
+        ctx.fill();
+        ctx.restore();
+
+        ctx.save();
+        drawRoundRect(ctx, cardX, cardY, cardW, cardH, 42);
+        ctx.clip();
+
+        const stripeColors = ["#d13f4f", "#fffaf3", "#2c7457", "#fffaf3"];
+        const stripeWidths = [28, 20, 28, 20];
+        let sx = cardX - 80;
+        let idx = 0;
+        while (sx < cardX + cardW + 80) {
+          const sw = stripeWidths[idx % 4];
+          ctx.fillStyle = stripeColors[idx % 4];
+          ctx.beginPath();
+          ctx.moveTo(sx, cardY);
+          ctx.lineTo(sx + sw, cardY);
+          ctx.lineTo(sx + sw - 26, cardY + 26);
+          ctx.lineTo(sx - 26, cardY + 26);
+          ctx.closePath();
+          ctx.fill();
+          sx += sw;
+          idx++;
+        }
+        ctx.restore();
+
+        drawRoundRect(ctx, cardX, cardY, cardW, cardH, 42);
+        ctx.lineWidth = 6;
+        ctx.strokeStyle = "#e7d8c5";
+        ctx.stroke();
+
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        const badgeText = "澄大排球隊 × Christmas Special";
+        ctx.font = `700 22px ${bodyFont}`;
+        const badgeW = ctx.measureText(badgeText).width + 52;
+        drawRoundRect(ctx, (W - badgeW) / 2, badgeY, badgeW, 46, 23);
+        ctx.fillStyle = "#e7f4ee";
+        ctx.fill();
+        ctx.setLineDash([8, 6]);
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = "#9cccb7";
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = "#2c7457";
+        ctx.fillText(badgeText, W / 2, badgeY + 24);
+
+        ctx.font = `700 23px ${bodyFont}`;
+        const roleW = ctx.measureText(currentWinner.role).width + 44;
+        drawRoundRect(ctx, (W - roleW) / 2, roleY, roleW, 44, 22);
+        ctx.fillStyle = "#f2f8f5";
+        ctx.fill();
+        ctx.fillStyle = "#2c7457";
+        ctx.fillText(currentWinner.role, W / 2, roleY + 23);
+
+        ctx.font = `700 66px ${titleFont}`;
+        ctx.fillStyle = "#a62b38";
+        ctx.fillText(currentWinner.name, W / 2, nameY + 38);
+
+        ctx.font = `700 25px ${bodyFont}`;
+        const titleW = Math.min(innerW, ctx.measureText(currentWinner.title).width + 56);
+        drawRoundRect(ctx, (W - titleW) / 2, titleY, titleW, 54, 27);
+        ctx.fillStyle = "#fdebed";
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = "#f0b2b9";
+        ctx.stroke();
+        ctx.fillStyle = "#a62b38";
+        ctx.fillText(currentWinner.title, W / 2, titleY + 28);
+
+        ctx.save();
+        ctx.translate(W / 2, polaroidY + polaroidH / 2);
+        ctx.rotate((-1.1 * Math.PI) / 180);
+
+        ctx.save();
+        ctx.shadowColor = "rgba(63, 45, 40, 0.16)";
+        ctx.shadowBlur = 28;
+        ctx.shadowOffsetY = 12;
+        drawRoundRect(ctx, -polaroidW / 2, -polaroidH / 2, polaroidW, polaroidH, 24);
+        ctx.fillStyle = "#ffffff";
+        ctx.fill();
+        ctx.restore();
+
+        drawRoundRect(ctx, -polaroidW / 2, -polaroidH / 2, polaroidW, polaroidH, 24);
+        ctx.lineWidth = 3.5;
+        ctx.strokeStyle = "#eee4d6";
+        ctx.stroke();
+
+        const imgX = -photoW / 2;
+        const imgY = -polaroidH / 2 + 18;
+        ctx.save();
+        drawRoundRect(ctx, imgX, imgY, photoW, photoH, 16);
+        ctx.clip();
+        if (photo) {
+          drawImageCoverTop(ctx, photo, imgX, imgY, photoW, photoH);
+        } else {
+          const pGrad = ctx.createLinearGradient(imgX, imgY, imgX + photoW, imgY + photoH);
+          pGrad.addColorStop(0, "#e7f4ee");
+          pGrad.addColorStop(1, "#fdebed");
+          ctx.fillStyle = pGrad;
+          ctx.fillRect(imgX, imgY, photoW, photoH);
+          ctx.fillStyle = "#7a625a";
+          ctx.font = `700 28px ${bodyFont}`;
+          ctx.fillText(`尚未放入 ${currentWinner.name} 圖片`, 0, imgY + photoH / 2 - 18);
+          ctx.font = `600 22px ${bodyFont}`;
+          ctx.fillText(currentWinner.image, 0, imgY + photoH / 2 + 24);
+        }
+        ctx.restore();
+
+        ctx.font = `700 21px ${bodyFont}`;
+        ctx.fillStyle = "#2c7457";
+        ctx.fillText("★ MERRY CHRISTMAS ★", 0, polaroidH / 2 - 30);
+
+        ctx.save();
+        ctx.translate(0, -polaroidH / 2);
+        ctx.rotate((2.2 * Math.PI) / 180);
+        const tapeW = 148;
+        const tapeH = 34;
+        drawRoundRect(ctx, -tapeW / 2, -tapeH / 2, tapeW, tapeH, 6);
+        ctx.clip();
+        let tx = -tapeW;
+        let tIdx = 0;
+        while (tx < tapeW) {
+          ctx.fillStyle = tIdx % 2 === 0 ? "rgba(209, 63, 79, 0.88)" : "rgba(255, 250, 243, 0.94)";
+          ctx.beginPath();
+          ctx.moveTo(tx, -tapeH);
+          ctx.lineTo(tx + 18, -tapeH);
+          ctx.lineTo(tx - 4, tapeH);
+          ctx.lineTo(tx - 22, tapeH);
+          ctx.closePath();
+          ctx.fill();
+          tx += 18;
+          tIdx++;
+        }
+        ctx.restore();
+        ctx.restore();
+
+        const tagStyles = [
+          { bg: "#fdebed", fg: "#a62b38", border: "#f0b2b9" },
+          { bg: "#e7f4ee", fg: "#1f543f", border: "#9cccb7" },
+          { bg: "#fef5df", fg: "#936412", border: "#e6c67e" }
+        ];
+        const tagGap = 16;
+        ctx.font = `700 22px ${bodyFont}`;
+        const tagWidths = currentWinner.tags.map(t => ctx.measureText(t).width + 38);
+        const totalTagW = tagWidths.reduce((a, b) => a + b, 0) + tagGap * (tagWidths.length - 1);
+        let curTagX = (W - totalTagW) / 2;
+        currentWinner.tags.forEach((tag, i) => {
+          const st = tagStyles[i % 3];
+          const tw = tagWidths[i];
+          drawRoundRect(ctx, curTagX, tagsY, tw, 40, 20);
+          ctx.fillStyle = st.bg;
+          ctx.fill();
+          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = st.border;
+          ctx.stroke();
+          ctx.fillStyle = st.fg;
+          ctx.fillText(tag, curTagX + tw / 2, tagsY + 21);
+          curTagX += tw + tagGap;
+        });
+
+        drawRoundRect(ctx, innerX, descY, innerW, descBoxH, 28);
+        ctx.fillStyle = "#ffffff";
+        ctx.fill();
+        ctx.lineWidth = 3.5;
+        ctx.strokeStyle = "#e7efe9";
+        ctx.stroke();
+
+        const vibeRowY = descY + 30;
+        drawRoundRect(ctx, innerX + 36, vibeRowY, descLabelW, 38, 19);
+        ctx.fillStyle = "#fdebed";
+        ctx.fill();
+        ctx.font = `700 20px ${bodyFont}`;
+        ctx.fillStyle = "#a62b38";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("你的頻率", innerX + 36 + descLabelW / 2, vibeRowY + 20);
+
+        ctx.textAlign = "left";
+        ctx.font = `500 25px ${bodyFont}`;
+        ctx.fillStyle = "#4a3731";
+        vibeLines.forEach((line, i) => {
+          ctx.fillText(line, innerX + 36 + descLabelW + 18, vibeRowY + 20 + i * descLineH);
+        });
+
+        const dividerY = vibeRowY + vibeRowH + 18;
+        ctx.save();
+        ctx.setLineDash([8, 7]);
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = "#dfebe4";
+        ctx.beginPath();
+        ctx.moveTo(innerX + 36, dividerY);
+        ctx.lineTo(innerX + innerW - 36, dividerY);
+        ctx.stroke();
+        ctx.restore();
+
+        const giftRowY = vibeRowY + vibeRowH + 37;
+        drawRoundRect(ctx, innerX + 36, giftRowY, descLabelW, 38, 19);
+        ctx.fillStyle = "#e7f4ee";
+        ctx.fill();
+        ctx.font = `700 20px ${bodyFont}`;
+        ctx.fillStyle = "#1f543f";
+        ctx.textAlign = "center";
+        ctx.fillText("他的驚喜", innerX + 36 + descLabelW / 2, giftRowY + 20);
+
+        ctx.textAlign = "left";
+        ctx.font = `500 25px ${bodyFont}`;
+        ctx.fillStyle = "#4a3731";
+        giftLines.forEach((line, i) => {
+          ctx.fillText(line, innerX + 36 + descLabelW + 18, giftRowY + 20 + i * descLineH);
+        });
+
+        drawRoundRect(ctx, innerX, quoteY, innerW, quoteBoxH, 24);
+        ctx.fillStyle = "#e7f4ee";
+        ctx.fill();
+        ctx.setLineDash([10, 7]);
+        ctx.lineWidth = 3.5;
+        ctx.strokeStyle = "#9cccb7";
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.font = `700 26px ${bodyFont}`;
+        ctx.fillStyle = "#1f543f";
+        quoteLines.forEach((line, i) => {
+          ctx.fillText(line, W / 2, quoteY + 50 + i * quoteLineH);
+        });
+
+        ctx.font = `600 20px ${bodyFont}`;
+        ctx.fillStyle = "#9a857c";
+        ctx.fillText("澄大排球隊聖誕心理測驗・專屬禮物圖卡", W / 2, footerY);
+
+        const dataUrl = canvas.toDataURL("image/png");
+        const fileName = `聖誕專屬禮物-${currentWinner.name}.png`;
+        modalPreviewImg.src = dataUrl;
+        modalDownloadLink.href = dataUrl;
+        modalDownloadLink.download = fileName;
+        cardModal.classList.add("show");
+
+        const autoLink = document.createElement("a");
+        autoLink.href = dataUrl;
+        autoLink.download = fileName;
+        document.body.appendChild(autoLink);
+        autoLink.click();
+        document.body.removeChild(autoLink);
+
+        showToast("已產生結果圖卡！可儲存或長按分享 🎁");
+      } catch (err) {
+        if (err && err.name === "SecurityError") {
+          showToast("本地雙擊檔案受瀏覽器安全限制，上傳 GitHub 後即可正常下載圖卡！");
+        } else {
+          showToast("圖卡產生失敗，請稍後再試或改用截圖 🙏");
+        }
+      } finally {
+        downloadBtn.disabled = false;
+        downloadBtn.textContent = originalLabel;
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    function fallbackCopy(text, okMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast(okMsg);
+    }
+
+    document.getElementById("startBtn").addEventListener("click", () => {
+      currentIndex = 0;
+      answers = [];
+      renderQuestion();
+      showScreen(quizScreen);
+    });
+
+    backBtn.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    easterToggle.addEventListener("click", () => {
+      const isOpen = easterWrap.classList.toggle("open");
+      easterToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    giftBoxBtn.addEventListener("click", openGift);
+    openGiftBtn.addEventListener("click", openGift);
+    downloadBtn.addEventListener("click", generateResultCard);
+
+    document.getElementById("copyLinkBtn").addEventListener("click", () => {
+      const url = window.location.href.split("#")[0];
+      const okMsg = "已複製測驗連結！快傳給朋友玩 🔗";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url)
+          .then(() => showToast(okMsg))
+          .catch(() => fallbackCopy(url, okMsg));
+      } else {
+        fallbackCopy(url, okMsg);
+      }
+    });
+
+    document.getElementById("restartBtn").addEventListener("click", () => {
+      currentIndex = 0;
+      answers = [];
+      isOpeningGift = false;
+      easterWrap.classList.remove("open");
+      easterToggle.setAttribute("aria-expanded", "false");
+      showScreen(startScreen);
+    });
+
+    function closeModal() {
+      cardModal.classList.remove("show");
+    }
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    document.getElementById("modalCloseSecondary").addEventListener("click", closeModal);
+    cardModal.addEventListener("click", e => {
+      if (e.target === cardModal) closeModal();
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    // 可愛飄雪
+    const snowContainer = document.getElementById("snowContainer");
+    for (let i = 0; i < 34; i++) {
+      const flake = document.createElement("div");
+      flake.className = "snowflake";
+      const size = Math.random() * 4.5 + 2.5;
+      flake.style.width = `${size}px`;
+      flake.style.height = `${size}px`;
+      flake.style.left = `${Math.random() * 100}%`;
+      flake.style.opacity = `${Math.random() * 0.55 + 0.35}`;
+      flake.style.animationDuration = `${Math.random() * 6 + 6}s`;
+      flake.style.animationDelay = `${Math.random() * 5}s`;
+      snowContainer.appendChild(flake);
+    }
+  </script>
+</body>
+</html>
